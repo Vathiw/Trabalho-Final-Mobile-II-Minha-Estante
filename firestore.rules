@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Regras de segurança da Minha Estante.
+// Cada usuário só acessa os documentos em users/{seu uid}/shelf/**.
+// A proteção é feita no servidor: mesmo que o app seja alterado, uma
+// consulta ao caminho de outro usuário é negada.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Campos permitidos e tipos esperados de um livro da estante.
+    function isValidBook(data) {
+      return data.keys().hasOnly(
+               ['ownerUid', 'title', 'author', 'year', 'coverUrl',
+                'status', 'rating', 'notes', 'updatedAt'])
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 300
+          && data.author is string && data.author.size() <= 300
+          && data.status in ['wantToRead', 'reading', 'read']
+          && data.rating is int && data.rating >= 0 && data.rating <= 5
+          && data.notes is string && data.notes.size() <= 500
+          && data.updatedAt == request.time;
+    }
+
+    match /users/{uid}/shelf/{bookId} {
+      allow read, delete: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+                    && request.resource.data.ownerUid == uid
+                    && isValidBook(request.resource.data);
+
+      // No update, só status, nota, anotações e data podem mudar.
+      allow update: if isOwner(uid)
+                    && isValidBook(request.resource.data)
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['status', 'rating', 'notes', 'updatedAt']);
+    }
+
+    // Qualquer outro caminho é negado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
