@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "243507799083",
+    "project_id": "minha-estante-0031053",
+    "storage_bucket": "minha-estante-0031053.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:243507799083:android:408300edc776e6ecf9366e",
+        "android_client_info": {
+          "package_name": "br.edu.unilavras.minha_estante"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkelDmE81LbGe2g1yfRes1HNJ3y4M0yz4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

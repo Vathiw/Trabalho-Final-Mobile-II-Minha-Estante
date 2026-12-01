@@ -51,7 +51,9 @@ View (Widget) ──observa──▶ ViewModel (ChangeNotifier) ──▶ Reposi
 Pré-requisitos: Flutter 3.47.6 (Dart 3.13.5), Android SDK, JDK 17+ e Node.js 20+ (só para os testes de regras).
 
 ```bash
-git clone <URL-do-repositorio> && cd minha-estante
+git clone https://github.com/Vathiw/Trabalho-Final-Mobile-II-Minha-Estante.git minha-estante
+cd minha-estante
+git checkout v1.0.0   # versão avaliada
 flutter pub get
 
 # Qualidade
@@ -70,6 +72,10 @@ cd firestore-tests && npm install && npm test && cd ..
 
 ### Configuração do Firebase (ambiente de teste)
 
+O repositório já inclui a configuração do projeto de teste `minha-estante-0031053` (`lib/firebase_options.dart` e
+`android/app/google-services.json`; são identificadores públicos do app cliente, a proteção dos dados é feita pelas
+regras do Firestore). Para usar um projeto próprio:
+
 1. Crie um projeto no Firebase Console e ative **Authentication → E-mail/senha** e o **Cloud Firestore**.
 2. `dart pub global activate flutterfire_cli` e depois `flutterfire configure`, que gera
    `lib/firebase_options.dart` e `android/app/google-services.json`.
@@ -80,7 +86,7 @@ cd firestore-tests && npm install && npm test && cd ..
 Crie a chave de release, fora do Git:
 
 ```bash
-keytool -genkey -v -keystore ~/minha-estante-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias minhaestante
+keytool -genkey -v -keystore ~/minha-estante-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 ```
 
 Crie `android/key.properties`, que está no `.gitignore`:
@@ -88,7 +94,7 @@ Crie `android/key.properties`, que está no `.gitignore`:
 ```
 storePassword=...
 keyPassword=...
-keyAlias=minhaestante
+keyAlias=upload
 storeFile=C:/Users/<voce>/minha-estante-release.jks
 ```
 

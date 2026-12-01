@@ -3,6 +3,9 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    // START: FlutterFire Configuration
+    id("com.google.gms.google-services")
+    // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -16,7 +19,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "br.edu.unilavras.minha_estante"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android exige compilar contra a API 37 ou superior.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
